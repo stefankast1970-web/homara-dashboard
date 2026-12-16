@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Einkaufsplanung - HOMARA</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=29">
+  <link rel="icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="apple-touch-icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#F6A56A">
+</head>
+
+<body id="body">
+  <main class="screen shopping-page">
+    <section class="panel shopping-panel">
+      <header class="top">
+        <div>
+          <a class="back-link" href="{{ url_for('index') }}">Zurueck</a>
+          <div class="date">Einkaufsplanung</div>
+        </div>
+      </header>
+
+      <section class="shopping-layout shopping-list-only">
+        <section class="shopping-main">
+          <article class="card shopping-add-card">
+            <div class="shopping-card-head">
+              <div>
+                <div class="mantra-label">Neuer Eintrag</div>
+                <div class="shopping-add-title">Was möchtest du einkaufen?</div>
+              </div>
+              <div class="shopping-head-tools">
+                <label class="shopping-store-filter-label" for="shoppingStoreFilter">
+                  <span>Zeige Einkauf bei</span>
+                  <select id="shoppingStoreFilter"><option value="__all__">Alle Orte</option></select>
+                </label>
+                <div class="shopping-planned-total"><span id="shoppingPlannedTotalLabel">Gesamt geplant</span><strong id="shoppingPlannedTotal">0,00&nbsp;€</strong></div>
+              </div>
+            </div>
+            <form class="shopping-quick-add" id="shoppingAddForm">
+              <label class="sr-only" for="shoppingText">Artikel mit optionaler Menge</label>
+              <input id="shoppingText" type="text" autocomplete="off" placeholder="z. B. Toastbrot oder 1 l Milch">
+              <label class="shopping-field">
+                <span>Rubrik</span>
+                <select id="shoppingRubric">
+                  <option value="lebensmittel">Lebensmittel</option>
+                  <option value="haushalt">Haushalt</option>
+                  <option value="hobby">Hobby</option>
+                  <option value="kleidung">Kleidung</option>
+                  <option value="gesundheit">Gesundheit</option>
+                  <option value="technik">Technik</option>
+                  <option value="geschenke">Geschenke</option>
+                  <option value="sonstiges">Sonstiges</option>
+                </select>
+              </label>
+              <label class="shopping-field">
+                <span>Geplant bei</span>
+                <input id="shoppingStore" type="text" list="shoppingStoreOptions" maxlength="120" autocomplete="off" placeholder="Laden oder Ort frei eintragen">
+              </label>
+              <label class="shopping-field shopping-cost-field">
+                <span>Geplante Kosten</span>
+                <input id="shoppingCost" type="number" min="0" max="9999999.99" step="0.01" inputmode="decimal" placeholder="0,00">
+                <em>€</em>
+              </label>
+              <button class="btn primary" id="shoppingAddBtn" type="submit" aria-label="Artikel hinzufuegen">
+                <span class="shopping-add-button-label">Hinzufuegen</span>
+                <span class="shopping-add-button-icon" aria-hidden="true">+</span>
+              </button>
+            </form>
+            <datalist id="shoppingStoreOptions">
+              <option value="Rewe"></option><option value="Edeka"></option><option value="Aldi"></option>
+              <option value="Lidl"></option><option value="Amazon"></option><option value="IKEA"></option>
+            </datalist>
+            <div class="meta shopping-add-hint">Menge kannst du weiterhin direkt vor den Artikelnamen schreiben.</div>
+            <div class="save-status" id="shoppingStatus" aria-live="polite"></div>
+          </article>
+
+          <section class="shopping-list" id="shoppingList"></section>
+
+          <section class="shopping-completed" id="shoppingCompletedSection" hidden>
+            <header class="shopping-completed-head">
+              <div>
+                <span>Erledigt</span>
+                <em id="shoppingCompletedCount"></em>
+              </div>
+              <button class="btn ghost" id="shoppingClearDoneBtn" type="button">Alle entfernen</button>
+            </header>
+            <div class="shopping-completed-items" id="shoppingCompletedList"></div>
+          </section>
+
+          <article class="card shopping-nutrition-card" id="shoppingNutrition"></article>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/shopping.js') }}?v=6"></script>
+</body>
+</html>

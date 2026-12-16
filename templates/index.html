@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOMARA</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=23">
+  <link rel="icon" href="{{ url_for('agata_current_portrait') }}?v=mara">
+  <link rel="apple-touch-icon" href="{{ url_for('agata_current_portrait') }}?v=mara">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#F6A56A">
+</head>
+
+<body id="body" data-phone-section="today">
+  <main class="screen">
+    <div class="grid-3">
+
+      <!-- ================= LEFT ================= -->
+      <aside class="side side-left">
+
+        <div class="mobile-section-heading" data-phone-group="plan">
+          <span>Plan</span>
+          <strong>Aufgaben und Fokus</strong>
+        </div>
+        <div class="mobile-section-heading mobile-notes-heading" data-phone-group="notes">
+          <span>Notizen</span>
+          <strong>Dein Notizbuch</strong>
+        </div>
+        <div class="mobile-section-heading" data-phone-group="more">
+          <span>Mehr</span>
+          <strong>Einkauf und weitere Bereiche</strong>
+        </div>
+
+        <!-- Config Buttons (Left) -->
+        {% for link in (links.get("left", []) if links else []) %}
+        <a class="dashboard-btn" data-phone-group="more" href="{{ link.url }}" target="_blank" rel="noopener">
+          <span class="icon">{{ link.icon }}</span>
+          <span>{{ link.label }}</span>
+        </a>
+        {% endfor %}
+
+<a class="dashboard-btn household-home-button" data-phone-group="more" href="{{ url_for('household_page') }}">
+  <span class="icon" aria-hidden="true">&euro;</span>
+  <span>Haushaltsbuch</span>
+</a>
+
+<a class="card shopping-link-card" id="mobileMoreAnchor" data-phone-group="more" href="{{ url_for('shopping_page') }}">
+  <div class="mantra-label">Einkauf</div>
+  <h3>Einkauf & Rezepte</h3>
+  <p>Liste, Rezepte und ausgewogene Einkaufsimpulse.</p>
+</a>
+
+        <!-- Weekly Todos -->
+        <div class="card todo-paper-card" id="homeTodoCard" data-phone-group="plan">
+          <div class="todo-paper-head">
+            <div>
+              <div class="todo-paper-title">To Do</div>
+              <div class="mantra-label">Aktuelle Woche</div>
+            </div>
+            <div class="todo-paper-actions">
+              <button class="btn ghost todo-paper-add-open" id="homeTodoOpenModal" type="button">+</button>
+              <a class="todo-paper-open" href="{{ url_for('todos_page') }}">Details</a>
+            </div>
+          </div>
+
+          <div class="todo-paper-week-nav">
+            <button class="btn ghost todo-paper-week-btn" id="homeTodoPrevWeek" type="button">&lt;</button>
+            <button class="btn ghost todo-paper-week-current" id="homeTodoCurrentWeek" type="button"></button>
+            <button class="btn ghost todo-paper-week-btn" id="homeTodoNextWeek" type="button">&gt;</button>
+          </div>
+          <div id="homeTodoWeekTitle" class="todo-paper-week"></div>
+          <div id="homeTodoWeek" class="todo-paper-grid"></div>
+
+          <div class="todo-modal hidden" id="homeTodoModal" aria-hidden="true">
+            <div class="todo-modal-backdrop" data-action="close-modal"></div>
+            <div class="todo-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="homeTodoModalTitle">
+              <div class="todo-modal-head">
+                <div>
+                  <div class="mantra-label">ToDo</div>
+                  <div class="todo-modal-title" id="homeTodoModalTitle">Aufgabe hinzufügen</div>
+                </div>
+                <button class="btn ghost" id="homeTodoCloseModal" type="button">Schließen</button>
+              </div>
+
+              <div class="todo-modal-form">
+                <label>
+                  <span>Projekt</span>
+                  <input id="homeTodoProject" type="text" placeholder="Optional">
+                </label>
+                <label>
+                  <span>Aufgabe</span>
+                  <input id="homeTodoText" type="text" placeholder="Was ist zu tun?">
+                </label>
+                <label>
+                  <span>Von</span>
+                  <input id="homeTodoTime" type="time">
+                </label>
+                <label>
+                  <span>Bis</span>
+                  <input id="homeTodoEndTime" type="time">
+                </label>
+                <label>
+                  <span>Tag</span>
+                  <select id="homeTodoDay">
+                    <option value="0">Montag</option>
+                    <option value="1">Dienstag</option>
+                    <option value="2">Mittwoch</option>
+                    <option value="3">Donnerstag</option>
+                    <option value="4">Freitag</option>
+                    <option value="5">Samstag</option>
+                    <option value="6">Sonntag</option>
+                  </select>
+                </label>
+                <button class="btn primary" id="homeTodoAdd" type="button">Hinzufügen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notebook -->
+        <a class="dashboard-btn notebook-home-button" data-phone-group="notes" href="{{ url_for('notes_page') }}">
+          <span class="notebook-home-mark" aria-hidden="true">N</span>
+          <span class="notebook-home-copy">
+            <strong>Notizbuch</strong>
+            <small>Notizen oeffnen</small>
+          </span>
+          <span class="notebook-home-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+
+      </aside>
+
+      <!-- ================= CENTER ================= -->
+      <section class="center center-main">
+        <div class="panel">
+
+          <div class="mobile-section-heading" data-phone-group="today">
+            <span>Heute</span>
+            <strong>Dein kompakter Tagesstart</strong>
+          </div>
+
+          <header class="top" data-phone-group="today">
+            <div id="date" class="date"></div>
+
+            <div class="top-actions">
+              <a class="btn ghost top-link-btn" href="{{ url_for('projects_page') }}">Projektkompass</a>
+              <a class="btn ghost top-link-btn" href="{{ url_for('shopping_page') }}">Einkauf</a>
+              <a class="btn ghost top-link-btn" href="{{ url_for('household_page') }}">Haushalt</a>
+              <a class="btn ghost top-link-btn" href="{{ url_for('download_android_app') }}" download>Android-App</a>
+            </div>
+          </header>
+
+          <!-- TOP CARDS -->
+          <section class="cards">
+
+            <!-- Clock -->
+            <div class="card clock-card" data-phone-group="today">
+              <div id="clock" class="clock"></div>
+            </div>
+
+            <!-- Weather -->
+            <div class="card weather-card" data-phone-group="today">
+              <div>
+                {% if weather and weather.icon %}
+                <img class="weather-icon"
+                     src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+                     alt="Wetter">
+                {% else %}
+                <div class="weather-dot"></div>
+                {% endif %}
+              </div>
+
+              <div>
+                <div class="place">
+                  {{ weather.place if weather and weather.place else "Berlin" }}
+                </div>
+
+                {% if weather and not weather.error %}
+                <div class="meta">
+                  <strong>{{ weather.temp }}°C</strong>
+                  · gefühlt {{ weather.feels_like }}°C
+                  · Luft {{ weather.humidity }} %
+                  · {{ weather.desc }}
+                  · Wind {{ weather.wind }} m/s
+                </div>
+                {% if weather.comfort %}
+                <div class="weather-comfort weather-comfort-{{ weather.comfort.level }}">
+                  <strong>{{ weather.comfort.title }}</strong>
+                  <span>{{ weather.comfort.text }}</span>
+                </div>
+                {% endif %}
+                {% if weather.alerts %}
+                <div class="weather-alerts" aria-label="Amtliche Wetterwarnungen">
+                  {% for alert in weather.alerts[:2] %}
+                  <div class="weather-alert weather-alert-{{ alert.severity|lower }}">
+                    <strong>{{ alert.severity_label }}</strong>
+                    <span>{{ alert.headline or alert.event }}</span>
+                    {% if alert.expires_display %}
+                    <small>bis {{ alert.expires_display }}</small>
+                    {% endif %}
+                  </div>
+                  {% endfor %}
+                </div>
+                {% endif %}
+                {% if weather.today_periods %}
+                <div class="weather-periods" aria-label="Wettervorhersage">
+                  {% for period in weather.today_periods %}
+                  <div class="weather-period">
+                    <span class="weather-period-label">{{ period.label }}</span>
+                    {% if period.missing %}
+                    <span class="weather-period-empty">{{ period.missing_label or "-" }}</span>
+                    {% else %}
+                    <span class="weather-period-temp">{{ period.temp }}Â°C</span>
+                    <span class="weather-period-desc">{{ period.desc }}</span>
+                    <span class="weather-period-time">{{ period.label_time }}</span>
+                    {% endif %}
+                  </div>
+                  {% endfor %}
+                </div>
+                {% endif %}
+                {% else %}
+                <div class="meta">
+                  {{ weather.error if weather and weather.error else "Wetter nicht verfügbar" }}
+                </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Mantra -->
+            <div class="card mantra-card" data-phone-group="today">
+              <div class="mantra-label">Heute</div>
+              <div class="mantra">{{ mantra }}</div>
+            </div>
+
+            <a class="card signal-link-card next-action-card" id="nextActionHomeCard" data-phone-group="today" href="{{ url_for('todos_page') }}">
+              <div class="mantra-label">Nächster Schritt</div>
+              <div class="signal-link-title" id="nextActionHomeTitle">Lade Planung...</div>
+              <div class="meta" id="nextActionHomeText">Mara ordnet den nächsten Schritt.</div>
+              <div class="next-action-buttons">
+                <button class="btn ghost" type="button" data-planning-action="start">Starten</button>
+                <button class="btn ghost" type="button" data-planning-action="schedule">Einplanen</button>
+                <button class="btn ghost" type="button" data-planning-action="split">Kleiner</button>
+                <button class="btn ghost" type="button" data-planning-action="reschedule">Verschieben</button>
+              </div>
+              <div class="meta next-action-status" id="nextActionHomeStatus"></div>
+            </a>
+
+            <div class="card voice-card" id="voiceCard" data-phone-group="today">
+              <div class="voice-head">
+                <div class="voice-identity">
+                  <span class="voice-preview-avatar" aria-hidden="true"></span>
+                  <div class="voice-presence">
+                    <div class="voice-kicker">HOMARA Assistenz</div>
+                    <div class="voice-title">Mara</div>
+                    <div class="voice-mood" id="voiceMood">bereit und aufmerksam</div>
+                  </div>
+                </div>
+                <div class="voice-head-actions">
+                  {% if voice_ui_enabled %}
+                  <label class="voice-sound-toggle">
+                    <input id="voiceSoundToggle" type="checkbox">
+                    <span>Stimme</span>
+                  </label>
+                  {% endif %}
+                  <button class="voice-forget" id="voiceForget" type="button" title="Chatverlauf leeren">Leeren</button>
+                </div>
+              </div>
+              <div class="voice-status" id="voiceStatus">Bereit, wenn du etwas sortieren möchtest.</div>
+              <button class="btn primary voice-open" id="voiceOpenChat" type="button">Chat öffnen</button>
+              <div class="voice-modal" id="voiceModal" aria-hidden="true">
+                <div class="voice-modal-panel" role="dialog" aria-modal="true" aria-labelledby="voiceModalTitle">
+                  <div class="voice-modal-head">
+                    <div>
+                      <div class="voice-kicker">HOMARA Assistenz</div>
+                      <div class="voice-modal-title" id="voiceModalTitle">Mara</div>
+                      <button class="voice-debug-toggle" id="voiceDebugToggle" type="button" aria-expanded="false">Lernbox</button>
+                      <div class="voice-modal-mood" id="voiceModalMood">amüsiert und neugierig</div>
+                      <div class="voice-modal-state" id="voiceModalState">Mara hält den Gesprächsfaden.</div>
+                    </div>
+                    <button class="voice-modal-close" id="voiceCloseChat" type="button" aria-label="Chat schließen">×</button>
+                  </div>
+                  <div class="voice-mobile-chat-controls" aria-label="Mara Einstellungen">
+                    {% if voice_ui_enabled %}
+                    <label class="voice-sound-toggle">
+                      <input id="voiceSoundToggleChat" type="checkbox">
+                      <span>Stimme</span>
+                    </label>
+                    {% endif %}
+                    <button class="voice-forget" id="voiceForgetChat" type="button">Chat leeren</button>
+                  </div>
+                  <div class="voice-chat-log" id="voiceChatLog" aria-live="polite">
+                    <div class="voice-message agata">
+                      <div class="voice-message-content">
+                        <div class="voice-message-meta">Mara · jetzt</div>
+                        <div class="voice-message-row">
+                          <span class="voice-message-body">Ich bin da.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="voice-debug-panel" id="voiceDebugPanel" hidden>
+                    <div class="voice-debug-head">
+                      <div>
+                        <div class="voice-debug-kicker">Replay-Inbox</div>
+                        <div class="voice-debug-title">Lernbox <span id="voiceReplayCount">0</span></div>
+                      </div>
+                      <button class="voice-debug-close" id="voiceDebugClose" type="button" aria-label="Lernbox schliessen">x</button>
+                    </div>
+                    <div class="voice-debug-actions">
+                      <button class="btn ghost" id="voiceAnalyzeLast" type="button">Letzte Antwort pruefen</button>
+                      <button class="btn ghost" id="voiceRefreshReplay" type="button">Aktualisieren</button>
+                      <button class="btn ghost" id="voiceRunReplayTests" type="button">Tests</button>
+                      <button class="btn ghost" id="voiceShowDebugLog" type="button">Debug Log</button>
+                    </div>
+                    <div class="voice-debug-tabs" id="voiceDebugTabs" role="tablist" aria-label="Lernbox Bereiche">
+                      <button class="voice-debug-tab active" type="button" data-debug-tab="situation">Lage</button>
+                      <button class="voice-debug-tab" type="button" data-debug-tab="memory">Lernen</button>
+                      <button class="voice-debug-tab" type="button" data-debug-tab="replay">Replay</button>
+                    </div>
+                    <div class="voice-debug-result" id="voiceDebugResult"></div>
+                    <div class="voice-debug-section" data-debug-section="situation">
+                      <div class="voice-situation-view" id="voiceSituationView"></div>
+                    </div>
+                    <div class="voice-debug-section" data-debug-section="memory" hidden>
+                      <div class="voice-memory-list" id="voiceMemoryList"></div>
+                    </div>
+                    <div class="voice-debug-section" data-debug-section="replay" hidden>
+                      <div class="voice-replay-list" id="voiceReplayList"></div>
+                      <div class="voice-replay-detail" id="voiceReplayDetail" hidden>
+                        <div class="voice-replay-detail-head">
+                          <div>
+                            <div class="voice-debug-kicker">Kandidat</div>
+                            <div class="voice-replay-detail-title" id="voiceReplayDetailTitle">Replay</div>
+                          </div>
+                          <button class="voice-debug-close" id="voiceReplayDetailClose" type="button" aria-label="Detail schliessen">x</button>
+                        </div>
+                        <div class="voice-replay-detail-grid">
+                          <div>
+                            <div class="voice-replay-label">Du</div>
+                            <div class="voice-replay-box" id="voiceReplayUserText"></div>
+                          </div>
+                          <div>
+                            <div class="voice-replay-label">Mara</div>
+                            <div class="voice-replay-box" id="voiceReplayAgataText"></div>
+                          </div>
+                        </div>
+                        <label class="voice-replay-field">
+                          <span>Erwartung</span>
+                          <textarea id="voiceReplayExpected" rows="3"></textarea>
+                        </label>
+                        <label class="voice-replay-field">
+                          <span>Replay-Testfall</span>
+                          <textarea id="voiceReplayCase" rows="8" spellcheck="false"></textarea>
+                        </label>
+                        <div class="voice-replay-label">Diff</div>
+                        <pre class="voice-replay-diff" id="voiceReplayDiff"></pre>
+                        <div class="voice-replay-detail-actions">
+                          <button class="btn ghost" id="voiceReplaySave" type="button">Speichern</button>
+                          <button class="btn primary" id="voiceReplayPromote" type="button">Als Test uebernehmen</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="voice-portrait" aria-hidden="true"></div>
+                  <div class="voice-composer">
+                    <textarea id="voiceText" class="voice-text" rows="2" enterkeyhint="send" placeholder="Schreib Mara..."></textarea>
+                    <button class="btn primary voice-send" id="voiceSend" type="button">Senden</button>
+                  </div>
+                </div>
+              </div>
+              {% if voice_ui_enabled %}
+              <audio id="voiceAudio" preload="none"></audio>
+              {% endif %}
+            </div>
+          </section>
+
+          <div class="card pomo-tile" data-phone-group="plan">
+                <div class="cal-head">
+                  <div class="mantra-label">Pomodoro</div>
+                  <div class="cal-title" id="pomoTitle">Fokus</div>
+                </div>
+
+                <div class="pomo-focus-task hidden" id="pomoFocusTask"></div>
+
+                <div class="pomo-time" id="pomoTime">25:00</div>
+
+                <div class="pomo-row">
+                  <button class="btn ghost" data-preset="25">25</button>
+                  <button class="btn ghost" data-preset="5">5</button>
+                  <button class="btn ghost" data-preset="15">15</button>
+                </div>
+
+                <div class="pomo-row">
+                  <button class="btn primary" id="pomoStartBtn">Start</button>
+                  <button class="btn ghost" id="pomoResetBtn">Reset</button>
+                </div>
+
+                <div class="meta" id="pomoHint">25 min Fokus</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= RIGHT ================= -->
+      <aside class="side side-right">
+
+        <div class="mobile-section-heading" data-phone-group="calendar">
+          <span>Kalender</span>
+          <strong>Termine und Wochenüberblick</strong>
+        </div>
+
+        <!-- Frame -->
+        <div class="card frame-tile" data-phone-group="more">
+          <div class="mantra-label">Bilderrahmen</div>
+          <div class="frame">
+            <img id="frameImg" alt="Bilderrahmen">
+          </div>
+          <div id="frameOverlay" class="frame-overlay hidden">
+            <div class="frame-overlay-clock" id="frameOverlayClock"></div>
+            <img id="frameOverlayImg" alt="Großansicht">
+          </div>
+          <div class="frame-actions">
+            <button class="btn ghost" id="framePrevBtn">◀</button>
+            <button class="btn ghost" id="frameNextBtn">▶</button>
+          </div>
+          <div id="frameStatus" class="meta"></div>
+        </div>
+
+        <!-- Config Buttons (Right) -->
+        {% for link in (links.get("right", []) if links else []) %}
+        <a class="dashboard-btn" data-phone-group="more" href="{{ link.url }}" target="_blank" rel="noopener">
+          <span class="icon">{{ link.icon if link.icon else "🔗" }}</span>
+          <span>{{ link.label }}</span>
+        </a>
+        {% endfor %}
+
+        <!-- News -->
+        <div class="card news-tile" data-phone-group="more">
+          <div class="mantra-label">Nachrichten</div>
+          <div id="newsList" class="news-list"></div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="card cal-tile" id="mobileCalendarAnchor" data-phone-group="calendar">
+          <div class="cal-head">
+            <div class="mantra-label">Kalender</div>
+            <div class="cal-title" id="calTitle"></div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-week">
+            <div class="cal-week-head">
+              <div class="cal-week-label">
+                <div class="mantra-label">Termine</div>
+                <button class="btn ghost cal-add-btn" id="calOpenModal" type="button">+</button>
+              </div>
+              <div class="cal-week-controls">
+                <button class="btn ghost cal-week-btn" id="calPrevWeek" type="button">&lt;</button>
+                <button class="btn ghost cal-week-current" id="calCurrentWeek" type="button"></button>
+                <button class="btn ghost cal-week-btn" id="calNextWeek" type="button">&gt;</button>
+              </div>
+            </div>
+            <div class="cal-week-range" id="calWeekRange"></div>
+            <div class="cal-week-list" id="calWeekList"></div>
+          </div>
+          <div class="cal-modal hidden" id="calModal" aria-hidden="true">
+            <div class="cal-modal-backdrop" data-action="close-calendar-modal"></div>
+            <div class="cal-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+              <div class="cal-modal-head">
+                <div>
+                  <div class="mantra-label">Kalender</div>
+                  <div class="cal-modal-title" id="calModalTitle">Termin hinzufügen</div>
+                </div>
+                <button class="btn ghost" id="calCloseModal" type="button">Schließen</button>
+              </div>
+
+              <div class="cal-modal-form">
+                <label>
+                  <span>Titel</span>
+                  <input id="calEventTitle" type="text" placeholder="Termin">
+                </label>
+                <label>
+                  <span>Typ</span>
+                  <select id="calEventType">
+                    <option value="event">Termin</option>
+                    <option value="workday">Arbeit</option>
+                    <option value="birthday">Geburtstag</option>
+                    <option value="holiday">Feiertag</option>
+                    <option value="vacation">Urlaub</option>
+                    <option value="focusblock">Fokusblock</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Projekt</span>
+                  <input id="calEventProject" type="text" placeholder="Optional, z.B. Beispielprojekt">
+                </label>
+                <label>
+                  <span>Datum</span>
+                  <input id="calEventDate" type="date">
+                </label>
+                <label class="cal-check-row">
+                  <input id="calEventAllDay" type="checkbox" checked>
+                  <span>Ganztägig</span>
+                </label>
+                <div class="cal-time-row" id="calTimeRow">
+                  <label>
+                    <span>Start</span>
+                    <input id="calEventStartTime" type="time">
+                  </label>
+                  <label>
+                    <span>Ende</span>
+                    <input id="calEventEndTime" type="time">
+                  </label>
+                </div>
+                <label>
+                  <span>Wiederholung</span>
+                  <select id="calEventRepeats">
+                    <option value="none">Keine</option>
+                    <option value="weekly">Wöchentlich</option>
+                    <option value="yearly">Jährlich</option>
+                  </select>
+                </label>
+                <div class="cal-repeat-options hidden" id="calRepeatOptions">
+                  <div>
+                    <span class="cal-repeat-label">Wochentage</span>
+                    <div class="cal-repeat-days" id="calRepeatDays">
+                      <label><input type="checkbox" value="0">Mo</label>
+                      <label><input type="checkbox" value="1">Di</label>
+                      <label><input type="checkbox" value="2">Mi</label>
+                      <label><input type="checkbox" value="3">Do</label>
+                      <label><input type="checkbox" value="4">Fr</label>
+                      <label><input type="checkbox" value="5">Sa</label>
+                      <label><input type="checkbox" value="6">So</label>
+                    </div>
+                  </div>
+                  <label>
+                    <span>Anzahl Wochen</span>
+                    <input id="calRepeatCount" type="number" min="1" max="52" value="1">
+                  </label>
+                </div>
+                <label>
+                  <span>Notiz</span>
+                  <textarea id="calEventNotes" rows="3" placeholder="Optional"></textarea>
+                </label>
+                <div class="cal-ai-panel hidden" id="calAiPanel">
+                  <div class="cal-ai-head">
+                    <span>KI-Tasks</span>
+                    <button class="btn ghost" id="calAiPlanBtn" type="button">Vorschlag</button>
+                  </div>
+                  <textarea id="calAiPrompt" rows="3" placeholder="Was soll in diesem Fokusblock erledigt werden?"></textarea>
+                  <div class="cal-ai-preview hidden" id="calAiPreview"></div>
+                  <button class="btn primary hidden" id="calAiApplyBtn" type="button">Tasks uebernehmen</button>
+                </div>
+                <div class="save-status" id="calEventStatus"></div>
+                <div class="cal-modal-actions">
+                  <button class="btn ghost cal-delete-btn hidden" id="calDeleteEvent" type="button">Löschen</button>
+                  <button class="btn primary" id="calSaveEvent" type="button">Speichern</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <nav class="mobile-section-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-section-btn active" data-mobile-section="today" aria-current="page">Heute</button>
+    <button type="button" class="mobile-section-btn" data-mobile-section="plan">Plan</button>
+    <button type="button" class="mobile-section-btn" data-mobile-section="notes">Notizen</button>
+    <button type="button" class="mobile-section-btn" data-mobile-section="calendar">Kalender</button>
+    <button type="button" class="mobile-section-btn" data-mobile-section="more">Mehr</button>
+  </nav>
+
+  <!-- Weather JSON im DOM -->
+  <script id="weatherData" type="application/json">{{ weather|tojson }}</script>
+
+  <!-- ✅ Single script entry (ES module) -->
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}?v=52"></script>
+  <script type="module" src="{{ url_for('static', filename='js/pwa.js') }}?v=2"></script>
+</body>
+</html>

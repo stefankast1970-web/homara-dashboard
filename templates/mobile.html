@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182019">
+  <title>HOMARA</title>
+  <link rel="icon" href="{{ url_for('static', filename='icons/homara.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='mobile_app.css') }}?v=11">
+</head>
+<body>
+  <div class="mobile-app">
+    <header class="app-header">
+      <div>
+        <span class="eyebrow">HOMARA</span>
+        <h1 id="pageTitle">Heute</h1>
+        <p id="todayLabel"></p>
+      </div>
+      <button class="connection-state" id="connectionState" type="button" aria-label="Verbindung erneut prüfen">
+        <span></span><strong>Verbinde</strong>
+      </button>
+    </header>
+
+    <main class="app-content">
+      <section class="app-view is-active" data-view="today" aria-labelledby="todayNavLabel">
+        <div class="today-dashboard">
+          <div class="today-main">
+            <div class="status-grid">
+              <article class="status-card clock-card">
+                <span class="eyebrow">JETZT</span>
+                <strong id="mobileClock">--:--</strong>
+                <small id="mobileGreeting">Guten Morgen</small>
+              </article>
+              <article class="status-card weather-card">
+                <span class="weather-symbol" id="weatherSymbol" aria-hidden="true">·</span>
+                <div><span class="eyebrow" id="weatherPlace">WETTER</span><strong id="weatherNow">Wird geladen …</strong><small id="weatherDetail"></small></div>
+              </article>
+            </div>
+
+            <div class="today-priority-row">
+              <article class="mara-mini-card">
+                <div class="mara-mini-head">
+                  <img src="{{ url_for('agata_current_portrait') }}?v=mara-mobile" alt="Mara">
+                  <div><span class="eyebrow">ASSISTENZ</span><strong>Mara</strong><small>ruhig und aufmerksam</small></div>
+                </div>
+                <button class="secondary-action wide-action" data-open-view="mara" type="button">Mara öffnen</button>
+              </article>
+              <article class="day-note-card">
+                <span class="eyebrow">HEUTE</span>
+                <strong>Ruhig entscheiden, was heute wirklich zählt.</strong>
+                <p>Alles andere darf warten.</p>
+              </article>
+            </div>
+
+            <article class="next-action-card">
+              <span class="eyebrow">NÄCHSTER SCHRITT</span>
+              <h2 id="nextActionTitle">Wird geladen …</h2>
+              <p id="nextActionReason">HOMARA prüft deinen heutigen Plan.</p>
+              <div class="next-action-meta" id="nextActionMeta"></div>
+              <div class="card-actions">
+                <button class="primary-action" id="nextActionStart" type="button">Starten</button>
+                <button class="secondary-action" id="nextActionDone" type="button">Erledigt</button>
+                <button class="secondary-action" data-open-view="projects" type="button">Projektkompass</button>
+              </div>
+            </article>
+
+            <div class="today-section-head">
+              <div><span class="eyebrow">HEUTE</span><h2 id="todaySummary">Wird geladen …</h2></div>
+              <span>Nur bewusst geplant</span>
+            </div>
+            <div class="stack today-task-list" id="todayTasks"></div>
+            <form class="quick-add compact-add" id="todayAddForm">
+              <input id="todayAddText" maxlength="500" placeholder="Noch etwas für heute?" autocomplete="off">
+              <button type="submit" aria-label="Aufgabe hinzufügen">+</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-view" data-view="projects">
+        <div class="section-intro">
+          <div><span class="eyebrow">PROJEKTKOMPASS</span><h2>Was gerade zählt</h2></div>
+          <button class="text-button" id="reloadProjects" type="button">Aktualisieren</button>
+        </div>
+        <div class="stack" id="projectList"></div>
+      </section>
+
+      <section class="app-view" data-view="shopping">
+        <div class="section-intro shopping-mobile-head">
+          <div><span class="eyebrow">EINKAUFSPLANUNG</span><h2>Was du besorgen möchtest</h2></div>
+          <div class="shopping-mobile-total"><span>Geplant</span><strong id="mobileShoppingTotal">0,00&nbsp;€</strong></div>
+        </div>
+        <label class="mobile-store-filter"><span>Ich kaufe gerade bei</span><select id="mobileShoppingStoreFilter"><option value="__all__">Alle Orte</option></select></label>
+        <form class="shopping-planner-form" id="shoppingAddForm">
+          <input class="shopping-planner-name" id="shoppingAddText" maxlength="240" placeholder="Was möchtest du kaufen?" autocomplete="off">
+          <label><span>Rubrik</span>
+            <select id="shoppingAddRubric">
+              <option value="lebensmittel">Lebensmittel</option>
+              <option value="haushalt">Haushalt</option>
+              <option value="hobby">Hobby</option>
+              <option value="kleidung">Kleidung</option>
+              <option value="gesundheit">Gesundheit</option>
+              <option value="technik">Technik</option>
+              <option value="geschenke">Geschenke</option>
+              <option value="sonstiges">Sonstiges</option>
+            </select>
+          </label>
+          <label><span>Geplant bei</span><input id="shoppingAddStore" list="mobileShoppingStoreOptions" maxlength="120" placeholder="Laden oder Ort frei eintragen" autocomplete="off"></label>
+          <label><span>Geplante Kosten</span><input id="shoppingAddCost" type="number" min="0" max="9999999.99" step="0.01" inputmode="decimal" placeholder="0,00 €"></label>
+          <button type="submit">Hinzufügen</button>
+        </form>
+        <datalist id="mobileShoppingStoreOptions"></datalist>
+        <p class="quiet-note" id="nutritionHint"></p>
+        <div class="shopping-rubric-list" id="shoppingList"></div>
+      </section>
+
+      <section class="app-view household-view" data-view="household">
+        <div class="section-intro household-mobile-head">
+          <div><span class="eyebrow">HAUSHALTSBUCH</span><h2>Dein Geld im Blick</h2></div>
+          <button class="text-button" id="reloadHousehold" type="button">Aktualisieren</button>
+        </div>
+
+        <div class="household-mobile-toolbar">
+          <button id="mobileHouseholdPrev" type="button" aria-label="Vorheriger Monat">‹</button>
+          <input id="mobileHouseholdMonth" type="month" aria-label="Monat">
+          <button id="mobileHouseholdNext" type="button" aria-label="Nächster Monat">›</button>
+          <label><span>Konto</span><select id="mobileHouseholdAccountFilter"><option value="">Alle Konten</option></select></label>
+        </div>
+
+        <div class="household-mobile-summary" aria-label="Monatsübersicht">
+          <article><span>Einnahmen</span><strong id="mobileHouseholdIncome">0,00 €</strong></article>
+          <article><span>Ausgaben</span><strong id="mobileHouseholdExpense">0,00 €</strong></article>
+          <article><span>Saldo</span><strong id="mobileHouseholdBalance">0,00 €</strong></article>
+        </div>
+
+        <div class="household-mobile-section-head"><div><span class="eyebrow">KONTEN</span><h2>Aktuelle Salden</h2></div></div>
+        <div class="household-account-strip" id="mobileHouseholdAccounts"></div>
+
+        <details class="household-booking-panel">
+          <summary>Neue Buchung</summary>
+          <form id="mobileHouseholdEntryForm">
+            <label><span>Art</span><select id="mobileHouseholdType"><option value="expense">Ausgabe</option><option value="income">Einnahme</option></select></label>
+            <label><span>Betrag</span><input id="mobileHouseholdAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" required></label>
+            <label><span>Datum</span><input id="mobileHouseholdDate" type="date" required></label>
+            <label><span>Konto</span><select id="mobileHouseholdAccount" required></select></label>
+            <label><span>Kategorie</span><select id="mobileHouseholdCategory">
+              <option value="groceries">Lebensmittel</option><option value="housing">Wohnen</option>
+              <option value="mobility">Mobilität</option><option value="leisure">Freizeit</option>
+              <option value="health">Gesundheit</option><option value="household">Haushalt</option>
+              <option value="contracts">Verträge</option><option value="salary">Gehalt</option>
+              <option value="other">Sonstige</option>
+            </select></label>
+            <label class="household-description"><span>Beschreibung</span><input id="mobileHouseholdDescription" maxlength="180" placeholder="Wofür war die Buchung?" required></label>
+            <button type="submit">Buchung speichern</button>
+          </form>
+        </details>
+
+        <div class="household-mobile-section-head"><div><span class="eyebrow">WIEDERKEHREND</span><h2>Feste Ausgaben</h2></div></div>
+        <div class="household-recurring-list" id="mobileHouseholdRecurring"></div>
+
+        <div class="household-mobile-section-head"><div><span class="eyebrow">BUCHUNGEN</span><h2 id="mobileHouseholdListTitle">Dieser Monat</h2></div></div>
+        <div class="household-entry-list" id="mobileHouseholdEntries"></div>
+      </section>
+
+      <section class="app-view calendar-view" data-view="calendar">
+        <div class="section-intro">
+          <div><span class="eyebrow">KALENDER</span><h2>Die nächsten Termine</h2></div>
+          <button class="text-button" id="reloadCalendar" type="button">Aktualisieren</button>
+        </div>
+        <form class="calendar-add" id="calendarAddForm">
+          <input id="calendarAddTitle" maxlength="240" placeholder="Neuer Termin" autocomplete="off">
+          <input id="calendarAddDate" type="date" aria-label="Datum">
+          <button type="submit">Hinzufügen</button>
+        </form>
+        <div class="calendar-list" id="calendarList"></div>
+      </section>
+
+      <section class="app-view notes-view" data-view="notes">
+        <div id="mobileNotesBrowser">
+          <div class="section-intro">
+            <div><span class="eyebrow">NOTIZBUCH</span><h2>Deine Notizen</h2></div>
+            <div class="section-actions">
+              <button class="text-button" id="notebookCreate" type="button">Neues Notizbuch</button>
+              <button class="text-button" id="noteCreate" type="button">Neue Notiz</button>
+              <button class="text-button" id="noteTrashToggle" type="button" aria-pressed="false">Papierkorb</button>
+            </div>
+          </div>
+          <div class="notebook-tabs" id="notebookTabs" aria-label="Notizbücher"></div>
+          <label class="note-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="noteSearch" type="search" placeholder="Notizen durchsuchen" autocomplete="off">
+          </label>
+          <label class="note-subcategory-filter">
+            <span>Unterkategorie</span>
+            <select id="noteSubcategoryFilter" aria-label="Unterkategorie filtern">
+              <option value="">Alle Unterkategorien</option>
+            </select>
+          </label>
+          <div class="note-page-list" id="notePageList"></div>
+        </div>
+
+        <article class="note-editor" id="mobileNoteEditor" hidden>
+          <div class="note-editor-bar">
+            <button class="note-back" id="noteBack" type="button">← Notizen</button>
+            <span class="save-state" id="notesSaveState"></span>
+          </div>
+          <input class="note-title-input" id="noteTitle" maxlength="240" placeholder="Titel der Notiz">
+          <select class="note-book-select" id="noteNotebook" aria-label="Notizbuch"></select>
+          <input class="note-subcategory-input" id="noteSubcategory" list="noteSubcategoryOptions" maxlength="80" placeholder="Unterkategorie, z. B. Copilot & Microsoft 365">
+          <datalist id="noteSubcategoryOptions"></datalist>
+          <div class="note-content-input" id="noteContent" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Schreib einfach los …"></div>
+          <div class="note-editor-actions">
+            <button class="secondary-action notes-delete" id="notesDelete" type="button">Löschen</button>
+            <button class="primary-action notes-save" id="notesSave" type="button">Speichern</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="app-view mara-view" data-view="mara">
+        <div class="mara-head">
+          <img src="{{ url_for('agata_current_portrait') }}?v=mara-mobile" alt="Mara">
+          <div><span class="eyebrow">HOMARA ASSISTENZ</span><h2>Mara</h2><p>ruhig und aufmerksam</p></div>
+        </div>
+        <div class="chat-log" id="maraLog" aria-live="polite"></div>
+        <form class="chat-compose" id="maraForm">
+          <textarea id="maraText" rows="1" maxlength="3000" placeholder="Schreib Mara …"></textarea>
+          <button type="submit">Senden</button>
+        </form>
+      </section>
+
+      <section class="app-view pomodoro-view" data-view="pomodoro">
+        <article class="pomodoro-shell">
+          <span class="eyebrow">TOMATENTIMER</span>
+          <h2 id="pomoTitle">Fokus</h2>
+          <div class="pomo-focus-task hidden" id="pomoFocusTask"></div>
+          <div class="pomo-time" id="pomoTime">25:00</div>
+          <div class="pomo-presets" aria-label="Timerdauer">
+            <button type="button" data-preset="25">25 Min</button>
+            <button type="button" data-preset="5">5 Min</button>
+            <button type="button" data-preset="15">15 Min</button>
+          </div>
+          <div class="pomo-actions">
+            <button class="pomo-start" id="pomoStartBtn" type="button">Start</button>
+            <button class="pomo-reset" id="pomoResetBtn" type="button">Reset</button>
+          </div>
+          <p id="pomoHint">25 min Fokus</p>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="is-active" data-nav="today" type="button"><span aria-hidden="true">●</span><strong id="todayNavLabel">Heute</strong></button>
+      <button data-nav="projects" type="button"><span aria-hidden="true">◇</span><strong>Projekte</strong></button>
+      <button data-nav="calendar" type="button"><span aria-hidden="true">▦</span><strong>Kalender</strong></button>
+      <button data-nav="shopping" type="button"><span aria-hidden="true">⌑</span><strong>Einkauf</strong></button>
+      <button data-nav="household" type="button"><span aria-hidden="true">€</span><strong>Haushalt</strong></button>
+      <button data-nav="notes" type="button"><span aria-hidden="true">▤</span><strong>Notizen</strong></button>
+      <button data-nav="pomodoro" type="button"><span aria-hidden="true">🍅</span><strong>Timer</strong></button>
+      <button data-nav="mara" type="button"><span aria-hidden="true">✦</span><strong>Mara</strong></button>
+    </nav>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <dialog class="app-dialog" id="todoScheduleDialog">
+      <form method="dialog" id="todoScheduleForm">
+        <div class="dialog-head"><div><span class="eyebrow">AUFGABE PLANEN</span><h2 id="todoScheduleTitle">Termin setzen</h2></div><button class="dialog-close" data-close-dialog type="button" aria-label="Schließen">×</button></div>
+        <label>Datum<input id="todoScheduleDate" type="date" required></label>
+        <div class="dialog-time-row">
+          <label>Von <small>(optional)</small><input id="todoScheduleTime" type="time"></label>
+          <label>Bis <small>(optional)</small><input id="todoScheduleEndTime" type="time"></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-action" id="todoScheduleClear" type="button">Termin entfernen</button><button class="primary-action" type="submit" value="default">Speichern</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="notebookCreateDialog">
+      <form method="dialog" id="notebookCreateForm">
+        <div class="dialog-head"><div><span class="eyebrow">NOTIZBUCH</span><h2>Neues Notizbuch</h2></div><button class="dialog-close" data-close-dialog type="button" aria-label="Schließen">×</button></div>
+        <label>Name<input id="notebookCreateName" maxlength="80" placeholder="Zum Beispiel Arbeit" required></label>
+        <label>Farbe<input id="notebookCreateColor" type="color" value="#d9783f"></label>
+        <div class="dialog-actions"><button class="primary-action" type="submit" value="default">Anlegen</button></div>
+      </form>
+    </dialog>
+  </div>
+  <script type="module" src="{{ url_for('static', filename='js/mobile_app.js') }}?v=12"></script>
+</body>
+</html>

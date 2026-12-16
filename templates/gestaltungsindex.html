@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestaltungsindex - HOMARA</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=10">
+  <link rel="icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="apple-touch-icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#F6A56A">
+</head>
+
+<body id="body">
+  <main class="screen signal-page">
+    <section class="panel signal-page-panel">
+      <header class="top">
+        <div>
+          <a class="back-link" href="{{ url_for('index') }}">Zurueck</a>
+          <div class="date">Gestaltungsindex</div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn ghost" id="darkToggleBtn">Feierabend</button>
+          <button class="btn ghost" id="fullScreenBtn">Vollbild</button>
+        </div>
+      </header>
+
+      <section class="card signal-page-card" id="dailySignalCard">
+        <div class="mantra-label">Daily Signal</div>
+
+        <div class="signal-metrics">
+          <div>Heute: <span id="idxToday">-</span></div>
+          <div>7T: <span id="idx7d">-</span></div>
+          <div>30T: <span id="idx30d">-</span></div>
+          <div>Reaktiv 14T: <span id="react14d">-</span></div>
+        </div>
+
+        <pre id="signalImpulse" class="signal-impulse">-</pre>
+
+        <div class="signal-overview" id="signalOverview">
+          <section class="signal-overview-block">
+            <div class="signal-overview-head">
+              <span>Heute</span>
+              <small id="signalTodayCount">-</small>
+            </div>
+            <div class="signal-list" id="signalTodayList"></div>
+          </section>
+
+          <section class="signal-overview-block">
+            <div class="signal-overview-head">
+              <span>Projekte</span>
+              <small id="signalProjectCount">-</small>
+            </div>
+            <div class="signal-projects" id="signalProjectList"></div>
+          </section>
+
+          <section class="signal-overview-block">
+            <div class="signal-overview-head">
+              <span>Naechste Schritte</span>
+              <small id="signalNextCount">-</small>
+            </div>
+            <div class="signal-list" id="signalNextList"></div>
+          </section>
+        </div>
+
+        <div class="signal-input">
+          <div class="signal-row"><span>Projekt</span><div class="seg" data-key="projekt"></div></div>
+          <div class="signal-row"><span>Kreativ</span><div class="seg" data-key="kreativ"></div></div>
+          <div class="signal-row"><span>Koerper</span><div class="seg" data-key="koerper"></div></div>
+          <div class="signal-row"><span>Operativ</span><div class="seg" data-key="operativ"></div></div>
+          <div class="signal-row"><span>Reaktiv</span><div class="seg" data-key="reaktiv"></div></div>
+
+          <div class="signal-row">
+            <span>Engpass</span>
+            <select id="engpass">
+              <option value="">-</option>
+              <option value="zeit">Zeit</option>
+              <option value="energie">Energie</option>
+              <option value="klarheit">Klarheit</option>
+              <option value="feuer">Feuerloeschen</option>
+              <option value="ablenkung">Ablenkung</option>
+            </select>
+          </div>
+
+          <button id="saveDailyLog" class="btn">Speichern</button>
+          <div id="saveStatus" class="save-status"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/gestaltungsindex.js') }}?v=2"></script>
+</body>
+</html>

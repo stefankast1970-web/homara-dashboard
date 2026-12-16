@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wochen-Todos - HOMARA</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=10">
+  <link rel="icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="apple-touch-icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#F6A56A">
+</head>
+
+<body id="body">
+  <main class="screen todo-page">
+    <section class="panel todo-page-panel">
+      <header class="top">
+        <div>
+          <a class="back-link" href="{{ url_for('index') }}">Zurueck</a>
+          <div class="date">Wochen-Todos</div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn ghost" id="darkToggleBtn">Feierabend</button>
+          <button class="btn ghost" id="fullScreenBtn">Vollbild</button>
+        </div>
+      </header>
+
+      <section class="todo-week-toolbar">
+        <button class="btn ghost" id="todoPrevWeek">Vorige</button>
+        <div class="todo-week-title" id="todoWeekTitle"></div>
+        <button class="btn ghost" id="todoCurrentWeek">Aktuell</button>
+        <button class="btn ghost" id="todoNextWeek">Naechste</button>
+      </section>
+
+      <section class="card todo-create-card">
+        <div class="mantra-label">Neue Aufgabe</div>
+        <div class="todo-create-grid">
+          <input id="todoProjectInput" type="text" placeholder="Projekt">
+          <input id="todoTextInput" type="text" placeholder="Aufgabe">
+          <input id="todoTimeInput" type="time" aria-label="Von">
+          <input id="todoEndTimeInput" type="time" aria-label="Bis">
+          <select id="todoDayInput">
+            <option value="0">Montag</option>
+            <option value="1">Dienstag</option>
+            <option value="2">Mittwoch</option>
+            <option value="3">Donnerstag</option>
+            <option value="4">Freitag</option>
+            <option value="5">Samstag</option>
+            <option value="6">Sonntag</option>
+          </select>
+          <button class="btn primary" id="todoAddWeekBtn">Hinzufuegen</button>
+        </div>
+        <div class="save-status" id="todoPageStatus"></div>
+      </section>
+
+      <section class="todo-week-list" id="todoWeekList"></section>
+    </section>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/todos_page.js') }}?v=1"></script>
+</body>
+</html>

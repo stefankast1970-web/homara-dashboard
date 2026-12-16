@@ -1,0 +1,13 @@
+{
+  "name": "HOMARA",
+  "short_name": "HOMARA",
+  "description": "Lokales Dashboard mit Notizen, Aufgaben und Projekten.",
+  "lang": "de-DE",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1B2333",
+  "theme_color": "#F6A56A",
+  "scope": "/",
+  "icons": [{"src": "/static/icons/homara.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

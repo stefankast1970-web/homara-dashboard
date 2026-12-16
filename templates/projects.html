@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projektkompass · HOMARA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=16">
+  <link rel="stylesheet" href="{{ url_for('static', filename='projects.css') }}?v=5">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#F6A56A">
+</head>
+<body>
+  <main class="projects-page">
+    <section class="projects-hero">
+      <div><p class="projects-eyebrow">HOMARA Projektkompass</p><h1>Deine Projekte auf einen Blick</h1>
+        <p class="projects-hero-copy">Projektaufgaben bleiben zunächst ohne Termin. Der nächste Schritt ist die erste offene Aufgabe; erst bewusst terminierte Aufgaben erscheinen auf der HOMARA-Startseite.</p></div>
+      <a class="btn ghost" href="{{ url_for('index') }}">Zurück zu HOMARA</a>
+      <div class="projects-summary" aria-label="Zusammenfassung">
+        <div><strong id="projectCount">–</strong><span>Projekte</span></div>
+        <div><strong id="openTaskCount">–</strong><span>offene Schritte</span></div>
+        <div><strong id="blockedProjectCount">–</strong><span>blockiert</span></div>
+      </div>
+    </section>
+    <section class="widget-preview" aria-label="Vorschau für das Windows-Widget">
+      <div class="widget-preview-head"><h2>Beim Rechnerstart</h2><span>Vorschau für das spätere Windows-Widget</span></div>
+      <div class="widget-preview-list" id="projectWidgetPreview"></div>
+    </section>
+    <div class="projects-filter">
+      <select id="projectCategoryFilter" aria-label="Projekte nach Kategorie filtern">
+        <option value="all">Alle Kategorien</option>
+        <option value="Arbeit">Arbeit</option>
+        <option value="Eigene Projekte">Eigene Projekte</option>
+        <option value="Kreativ &amp; Lernen">Kreativ &amp; Lernen</option>
+        <option value="Alltag">Alltag</option>
+      </select>
+    </div>
+    <section class="projects-toolbar" aria-label="Projekt anlegen">
+      <input id="newProjectName" type="text" maxlength="120" placeholder="Projektname">
+      <input id="newProjectSummary" type="text" maxlength="500" placeholder="Kurzer Stand oder Ziel">
+      <select id="newProjectCategory" aria-label="Projektkategorie">
+        <option value="Eigene Projekte">Eigene Projekte</option>
+        <option value="Arbeit">Arbeit</option>
+        <option value="Kreativ &amp; Lernen">Kreativ &amp; Lernen</option>
+        <option value="Alltag">Alltag</option>
+      </select>
+      <button class="btn primary" id="createProject" type="button">Projekt anlegen</button>
+    </section>
+    <section class="projects-grid" id="projectsGrid" aria-live="polite"></section>
+  </main>
+  <script type="module" src="{{ url_for('static', filename='js/projects.js') }}?v=7"></script>
+  <script type="module" src="{{ url_for('static', filename='js/pwa.js') }}?v=2"></script>
+</body>
+</html>

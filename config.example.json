@@ -1,0 +1,37 @@
+{
+  "openweather_key": "",
+  "timezone": "Europe/Berlin",
+  "ollama_model": "",
+  "dwd_warnings": {
+    "enabled": false,
+    "areas": [],
+    "warncell_ids": [],
+    "timeout": 8
+  },
+  "research": {
+    "enabled": false,
+    "searxng_url": "",
+    "auto_store": false,
+    "use_knowledge_context": false,
+    "background_enabled": false
+  },
+  "agata_scheduler": {
+    "enabled": false,
+    "events": []
+  },
+  "frame": {
+    "folder": "",
+    "interval_ms": 15000
+  },
+  "voice": {
+    "enabled": false,
+    "provider": "command",
+    "command": [],
+    "rvc_enabled": false,
+    "cast": {
+      "enabled": false,
+      "host": "",
+      "public_base_url": ""
+    }
+  }
+}

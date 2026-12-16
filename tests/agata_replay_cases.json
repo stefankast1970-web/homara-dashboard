@@ -1,0 +1,29 @@
+[
+  {
+    "name": "synthetic_clean_reply",
+    "kind": "repair_loop",
+    "reply": "Wir nehmen zuerst die kleine Aufgabe und danach den naechsten Schritt.",
+    "ctx": {
+      "cleaned": "Was mache ich als Naechstes?"
+    },
+    "expect": {
+      "ok": true,
+      "needs_repair": false
+    }
+  },
+  {
+    "name": "synthetic_internal_language",
+    "kind": "repair_loop",
+    "reply": "Ich bleibe beim letzten konkreten Punkt und mache klarer weiter.",
+    "ctx": {
+      "cleaned": "weiter"
+    },
+    "expect": {
+      "ok": false,
+      "needs_repair": true,
+      "issues_contains": [
+        "meta_or_internal_language"
+      ]
+    }
+  }
+]

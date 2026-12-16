@@ -1,0 +1,13 @@
+{
+  "fictional": true,
+  "projects": [
+    {"name": "Demo-Garten", "summary": "Eine kleine grüne Ecke gestalten – frei erfundenes Beispiel."},
+    {"name": "Leseecke", "summary": "Ideen sammeln und eine gemütliche Leseecke planen."}
+  ],
+  "tasks": [
+    {"text": "Pflanzen für die Demo-Ecke auswählen", "project": "Demo-Garten", "planned_time": "10:00", "planned_end_time": "10:25"},
+    {"text": "Skizze für das Bücherregal zeichnen", "project": "Leseecke", "planned_time": "14:00", "planned_end_time": "14:25"},
+    {"text": "Eine kurze Bildschirmpause machen", "project": "", "planned_time": ""}
+  ],
+  "note": {"title": "Willkommen in der HOMARA-Demo", "content": "Alle Inhalte dieser Demo sind erfunden. Hier kannst du Notizen, Aufgaben und Projekte ausprobieren. Es werden keine persönlichen Daten aus einer bestehenden Installation geladen."}
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notizbuch - HOMARA</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=26">
+  <link rel="icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="apple-touch-icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#F6A56A">
+</head>
+
+<body id="body">
+  <main class="screen notebook-page">
+    <section class="panel notebook-panel">
+      <header class="top notebook-top">
+        <div>
+          <a class="back-link" href="{{ url_for('index') }}">Zurueck</a>
+          <div class="date">Notizbuch</div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn ghost" id="darkToggleBtn" type="button">Feierabend</button>
+          <button class="btn ghost" id="fullScreenBtn" type="button">Vollbild</button>
+        </div>
+      </header>
+
+      <div class="notebook-workspace">
+        <aside class="notebook-sidebar" aria-label="Notizbuecher">
+          <div class="notebook-column-head">
+            <div>
+              <div class="mantra-label">Sammlung</div>
+              <h1>Notizbuecher</h1>
+            </div>
+          </div>
+
+          <div class="notebook-nav-list" id="notebookList"></div>
+
+          <form class="notebook-add-form" id="notebookAddForm">
+            <label class="sr-only" for="notebookNameInput">Neues Notizbuch</label>
+            <input id="notebookNameInput" type="text" maxlength="80" autocomplete="off" placeholder="Neues Notizbuch">
+            <label class="notebook-new-color" title="Farbe waehlen">
+              <span class="sr-only">Farbe des neuen Notizbuchs</span>
+              <input id="notebookColorInput" type="color" value="#d9783f">
+            </label>
+            <button class="btn primary" type="submit" aria-label="Notizbuch anlegen">+</button>
+          </form>
+        </aside>
+
+        <section class="notebook-note-list-column" aria-label="Notizen">
+          <div class="notebook-list-toolbar">
+            <label class="notebook-search-wrap">
+              <span class="sr-only">Notizen durchsuchen</span>
+              <input id="noteSearchInput" type="search" autocomplete="off" placeholder="Notizen durchsuchen">
+            </label>
+            <button class="btn primary" id="noteCreateBtn" type="button">Neue Notiz</button>
+          </div>
+
+          <div class="notebook-filter-row">
+            <strong id="noteListTitle">Alle Notizen</strong>
+            <div class="notebook-filter-actions">
+              <select id="noteSubcategoryFilter" aria-label="Unterkategorie filtern">
+                <option value="">Alle Unterkategorien</option>
+              </select>
+              <button class="notebook-archive-filter" id="noteArchiveFilter" type="button" aria-pressed="false">Archiv</button>
+              <button class="notebook-archive-filter" id="noteTrashFilter" type="button" aria-pressed="false">Papierkorb</button>
+            </div>
+          </div>
+          <div class="notebook-note-list" id="notePageList"></div>
+        </section>
+
+        <section class="notebook-editor" id="noteEditor" aria-label="Notizeditor">
+          <div class="notebook-editor-empty" id="noteEditorEmpty">
+            <div class="notebook-empty-mark">N</div>
+            <strong>Waehle eine Notiz</strong>
+            <span>Oder lege eine neue Seite an.</span>
+          </div>
+
+          <div class="notebook-editor-form" id="noteEditorForm" hidden>
+            <div class="notebook-editor-toolbar">
+              <select id="noteNotebookSelect" aria-label="Notizbuch"></select>
+              <input id="noteSubcategoryInput" list="noteSubcategoryOptions" maxlength="80" placeholder="Unterkategorie" aria-label="Unterkategorie">
+              <datalist id="noteSubcategoryOptions"></datalist>
+              <div class="notebook-editor-actions">
+                <button class="btn ghost" id="notePinBtn" type="button" aria-pressed="false">Anheften</button>
+                <button class="btn ghost" id="noteArchiveBtn" type="button">Archivieren</button>
+                <button class="btn ghost notebook-delete-btn" id="noteDeleteBtn" type="button">Loeschen</button>
+              </div>
+            </div>
+
+            <input class="notebook-title-input" id="noteTitleInput" type="text" maxlength="180" placeholder="Titel">
+            <div class="notebook-format-toolbar" id="noteFormatToolbar" role="toolbar" aria-label="Text formatieren">
+              <label class="notebook-format-select-label">
+                <span class="sr-only">Absatzformat</span>
+                <select id="noteBlockFormat" aria-label="Absatzformat">
+                  <option value="p">Text</option>
+                  <option value="h1">Ueberschrift 1</option>
+                  <option value="h2">Ueberschrift 2</option>
+                  <option value="h3">Ueberschrift 3</option>
+                  <option value="blockquote">Zitatblock</option>
+                </select>
+              </label>
+              <span class="notebook-format-divider" aria-hidden="true"></span>
+              <button type="button" data-note-command="italic" title="Kursiv" aria-label="Kursiv"><em>I</em></button>
+              <button type="button" data-note-command="bold" title="Fett" aria-label="Fett"><strong>B</strong></button>
+              <span class="notebook-format-divider" aria-hidden="true"></span>
+              <button type="button" data-note-command="outdent" title="Einzug verkleinern" aria-label="Einzug verkleinern">&#8676;</button>
+              <button type="button" data-note-command="indent" title="Einzug vergroessern" aria-label="Einzug vergroessern">&#8677;</button>
+            </div>
+            <div class="notebook-content-input" id="noteContentInput" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Schreib deinen Gedanken auf..."></div>
+
+            <section class="note-attachments" aria-labelledby="noteAttachmentsTitle">
+              <div class="note-attachments-head">
+                <div>
+                  <div class="mantra-label">Anhaenge</div>
+                  <strong id="noteAttachmentsTitle">Bilder und Dateien</strong>
+                </div>
+                <div class="note-attachment-actions">
+                  <button class="btn ghost" id="noteCameraBtn" type="button">Foto aufnehmen</button>
+                  <button class="btn ghost" id="noteFileBtn" type="button">Datei anhaengen</button>
+                </div>
+              </div>
+
+              <input id="noteCameraInput" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment">
+              <input id="noteFileInput" class="sr-only" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,.txt,.md,.csv,.docx,.xlsx,.pptx" multiple>
+
+              <div class="note-attachment-dropzone" id="noteAttachmentDropzone">
+                Dateien hier ablegen oder oben auswaehlen
+              </div>
+              <div class="note-attachment-grid" id="noteAttachmentGrid"></div>
+              <div class="note-attachment-status" id="noteAttachmentStatus" aria-live="polite"></div>
+            </section>
+
+            <footer class="notebook-editor-footer">
+              <span id="noteUpdatedLabel"></span>
+              <span class="save-status" id="noteSaveStatus" aria-live="polite"></span>
+            </footer>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/notes_page.js') }}?v=12"></script>
+</body>
+</html>

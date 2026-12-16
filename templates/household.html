@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haushaltsbuch - HOMARA</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30">
+  <link rel="icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="apple-touch-icon" href="{{ url_for('agata_current_portrait') }}?v=agata">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#F6A56A">
+</head>
+
+<body id="body">
+  <main class="screen household-page">
+    <section class="panel household-panel">
+      <header class="top">
+        <div>
+          <a class="back-link" href="{{ url_for('index') }}">Zurueck</a>
+          <div class="date">Mein Haushaltsbuch</div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn primary household-open-form" id="householdOpenForm" type="button">+ Neue Buchung</button>
+        </div>
+      </header>
+
+      <section class="household-content">
+        <div class="household-dashboard-head">
+          <div>
+            <div class="mantra-label">Monatsuebersicht</div>
+            <h1 id="householdDashboardTitle">Dieser Monat</h1>
+          </div>
+          <div class="household-month-bar">
+            <button class="btn ghost household-month-step" id="householdPrevMonth" type="button" aria-label="Vorheriger Monat">&#8592;</button>
+            <label class="household-month-label" for="householdMonth">
+              <span class="sr-only">Monat</span>
+              <input id="householdMonth" type="month">
+            </label>
+            <button class="btn ghost household-month-step" id="householdNextMonth" type="button" aria-label="Naechster Monat">&#8594;</button>
+            <label class="household-account-filter" for="householdAccountFilter">
+              <span class="sr-only">Konto filtern</span>
+              <select id="householdAccountFilter"><option value="">Alle Konten</option></select>
+            </label>
+          </div>
+        </div>
+
+        <section class="household-summary" aria-label="Monatsuebersicht">
+          <article class="card household-summary-card is-income">
+            <span>Einnahmen</span>
+            <strong id="householdIncome">0,00&nbsp;€</strong>
+          </article>
+          <article class="card household-summary-card is-expense">
+            <span>Ausgaben</span>
+            <strong id="householdExpense">0,00&nbsp;€</strong>
+          </article>
+          <article class="card household-summary-card is-balance">
+            <span>Saldo</span>
+            <strong id="householdBalance">0,00&nbsp;€</strong>
+          </article>
+        </section>
+
+        <section class="card household-accounts-card">
+          <header>
+            <div>
+              <div class="mantra-label">Konten</div>
+              <h2>Wo dein Geld liegt</h2>
+            </div>
+            <button class="btn ghost" id="householdManageAccounts" type="button">Konten verwalten</button>
+          </header>
+          <div class="household-account-list" id="householdAccountList"></div>
+        </section>
+
+        <section class="household-overview-grid">
+          <article class="card household-category-card">
+            <header>
+              <div>
+                <div class="mantra-label">Ausgaben</div>
+                <h2>Nach Kategorie</h2>
+              </div>
+              <span id="householdTopCategory">Noch keine Ausgaben</span>
+            </header>
+            <div class="household-category-list" id="householdCategoryList"></div>
+          </article>
+
+          <section class="household-list-section">
+            <header class="household-list-head">
+              <div>
+                <div class="mantra-label">Buchungen</div>
+                <h2 id="householdListTitle">Dieser Monat</h2>
+              </div>
+              <span class="household-entry-count" id="householdEntryCount"></span>
+            </header>
+            <div class="household-entry-list" id="householdEntryList"></div>
+          </section>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="household-booking-dialog" id="householdEntryDialog">
+    <article class="household-form-card">
+      <header class="household-dialog-head">
+        <div>
+          <div class="mantra-label" id="householdFormMode">Neue Buchung</div>
+          <h2>Einfach eintragen</h2>
+        </div>
+        <button class="household-dialog-close" id="householdDialogClose" type="button" aria-label="Dialog schliessen">&times;</button>
+      </header>
+
+      <form id="householdEntryForm">
+        <div class="household-type-switch" role="group" aria-label="Buchungsart">
+          <label>
+            <input type="radio" name="householdType" value="expense" checked>
+            <span>Ausgabe</span>
+          </label>
+          <label>
+            <input type="radio" name="householdType" value="income">
+            <span>Einnahme</span>
+          </label>
+        </div>
+
+        <div class="household-form-grid">
+          <label>
+            <span>Betrag</span>
+            <div class="household-amount-field">
+              <input id="householdAmount" type="number" min="0.01" max="9999999.99" step="0.01" inputmode="decimal" placeholder="0,00" required>
+              <em>€</em>
+            </div>
+          </label>
+
+          <label>
+            <span>Datum</span>
+            <input id="householdDate" type="date" required>
+          </label>
+
+          <label>
+            <span>Kategorie</span>
+            <select id="householdCategory" required>
+              <option value="groceries">Lebensmittel</option>
+              <option value="housing">Wohnen</option>
+              <option value="mobility">Mobilitaet</option>
+              <option value="leisure">Freizeit</option>
+              <option value="health">Gesundheit</option>
+              <option value="household">Haushalt</option>
+              <option value="contracts">Vertraege</option>
+              <option value="salary">Gehalt</option>
+              <option value="other">Sonstiges</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Konto</span>
+            <select id="householdAccount" required></select>
+          </label>
+
+          <label class="household-description-field">
+            <span>Beschreibung</span>
+            <input id="householdDescription" type="text" maxlength="180" autocomplete="off" placeholder="z. B. Wocheneinkauf" required>
+          </label>
+        </div>
+
+        <div class="household-form-actions">
+          <button class="btn primary" id="householdSaveBtn" type="submit">Speichern</button>
+          <button class="btn ghost" id="householdCancelEdit" type="button">Abbrechen</button>
+        </div>
+        <div class="save-status" id="householdStatus" aria-live="polite"></div>
+      </form>
+    </article>
+  </dialog>
+
+  <dialog class="household-booking-dialog household-account-dialog" id="householdAccountDialog">
+    <article class="household-form-card">
+      <header class="household-dialog-head">
+        <div>
+          <div class="mantra-label" id="householdAccountFormMode">Neues Konto</div>
+          <h2>Konten verwalten</h2>
+        </div>
+        <button class="household-dialog-close" id="householdAccountDialogClose" type="button" aria-label="Dialog schliessen">&times;</button>
+      </header>
+      <div class="household-account-manager-list" id="householdAccountManagerList"></div>
+      <form id="householdAccountForm">
+        <div class="household-form-grid">
+          <label>
+            <span>Kontoname</span>
+            <input id="householdAccountName" type="text" maxlength="80" placeholder="z. B. Girokonto" required>
+          </label>
+          <label>
+            <span>Kontotyp</span>
+            <select id="householdAccountType">
+              <option value="checking">Girokonto</option>
+              <option value="cash">Bargeld</option>
+              <option value="savings">Tagesgeld / Sparen</option>
+              <option value="credit">Kreditkarte</option>
+              <option value="other">Sonstiges</option>
+            </select>
+          </label>
+          <label class="household-description-field">
+            <span>Anfangsbestand</span>
+            <div class="household-amount-field">
+              <input id="householdAccountOpening" type="number" min="-9999999.99" max="9999999.99" step="0.01" inputmode="decimal" value="0.00">
+              <em>€</em>
+            </div>
+          </label>
+        </div>
+        <div class="household-form-actions">
+          <button class="btn primary" id="householdAccountSave" type="submit">Konto anlegen</button>
+          <button class="btn ghost" id="householdAccountCancelEdit" type="button">Abbrechen</button>
+        </div>
+        <div class="save-status" id="householdAccountStatus" aria-live="polite"></div>
+      </form>
+    </article>
+  </dialog>
+
+  <script type="module" src="{{ url_for('static', filename='js/household.js') }}?v=3"></script>
+</body>
+</html>
