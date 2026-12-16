@@ -1,5 +1,10 @@
 # HOMARA
 
+
+> **Mit KI-Unterstützung entwickelt.** Dieses Projekt ist mit KI-Unterstützung entstanden, einschließlich der Arbeit am Quellcode und an der Dokumentation.
+>
+> **Developed with AI assistance.** This project was developed with AI assistance, including work on the source code and documentation.
+
 > **Bisher lokal auf meinem Windows-Rechner mit Python 3.13.5 geprüft.** Andere Betriebssysteme, Python-Versionen und Installationen sind bisher ungetestet.
 >
 > **Checked locally on my Windows computer with Python 3.13.5.** Other operating systems, Python versions and installations have not been tested so far.
